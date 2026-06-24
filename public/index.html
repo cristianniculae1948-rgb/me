@@ -1,106 +1,854 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ro">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Flowsmith AI — Automate the busywork, ship faster</title>
-  <meta name="description" content="Flowsmith AI builds intelligent automations that connect your tools, cut manual work, and run your business on autopilot." />
-  <link rel="stylesheet" href="styles.css" />
+  <title>All Fix Professional – Service Auto & Centru Daune București</title>
+  <meta name="description" content="Service auto multimarcă și centru autorizat RAR de constatare daune în București. Decontare directă RCA/CASCO, mașină la schimb gratuită, vopsitorie computerizată." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes ping { 75%, 100% { transform: scale(2); opacity: 0; } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes bounce { 0%, 100% { transform: translateY(-10%); animation-timing-function: cubic-bezier(0.8,0,1,1); } 50% { transform: translateY(0); animation-timing-function: cubic-bezier(0,0,0.2,1); } }
+    @keyframes pulse { 50% { opacity: .5; } }
+    .animate-fadeIn { animation: fadeIn 0.4s ease both; }
+    .animate-ping { animation: ping 1s cubic-bezier(0,0,0.2,1) infinite; }
+    .animate-spin { animation: spin 1s linear infinite; }
+    .animate-bounce { animation: bounce 1s infinite; }
+    .animate-pulse { animation: pulse 2s cubic-bezier(0.4,0,0.6,1) infinite; }
+  </style>
 </head>
 <body>
-  <header class="nav">
-    <div class="container nav-inner">
-      <div class="logo">
-        <span class="logo-mark">⚡</span>
-        <span class="logo-text">Flowsmith <span class="accent">AI</span></span>
-      </div>
-      <a href="#waitlist" class="btn btn-small">Join Waitlist</a>
-    </div>
-  </header>
+  <div id="root"></div>
 
-  <main>
-    <section class="hero">
-      <div class="container hero-inner">
-        <span class="badge">Now in private beta</span>
-        <h1>Automate the busywork.<br />Run your business on <span class="accent">autopilot</span>.</h1>
-        <p class="subtitle">
-          Flowsmith AI connects your apps and data into intelligent workflows that handle
-          the repetitive stuff — so your team can focus on the work that actually matters.
-        </p>
-        <form id="waitlist-form" class="waitlist-form">
-          <input
-            type="email"
-            id="email"
-            name="email"
-            placeholder="you@company.com"
-            required
-            autocomplete="email"
-          />
-          <button type="submit" class="btn btn-primary">Get Early Access</button>
-        </form>
-        <p id="form-message" class="form-message" aria-live="polite"></p>
-        <p class="hero-note">Join <span id="waitlist-count">0</span>+ people already on the waitlist. No spam, ever.</p>
-      </div>
-    </section>
+  <!-- React + Babel (CDN) -->
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 
-    <section class="features" id="features">
-      <div class="container">
-        <h2>Built for teams who'd rather build than babysit spreadsheets</h2>
-        <div class="feature-grid">
-          <div class="feature-card">
-            <div class="feature-icon">🔗</div>
-            <h3>Connect everything</h3>
-            <p>Plug into your CRM, inbox, docs, and APIs in minutes — no engineering required.</p>
-          </div>
-          <div class="feature-card">
-            <div class="feature-icon">🤖</div>
-            <h3>AI that takes action</h3>
-            <p>Smart agents read, decide, and execute multi-step workflows on your behalf.</p>
-          </div>
-          <div class="feature-card">
-            <div class="feature-icon">📈</div>
-            <h3>Scales with you</h3>
-            <p>From a single workflow to your entire ops stack — Flowsmith grows with your team.</p>
-          </div>
-          <div class="feature-card">
-            <div class="feature-icon">🛡️</div>
-            <h3>Secure by design</h3>
-            <p>Enterprise-grade encryption and permissions keep your data safe at every step.</p>
-          </div>
+  <!-- Lucide icons shim via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    // Wrap lucide icons as React components
+    (function() {
+      const { createElement } = React;
+      const iconNames = [
+        'Wrench','ShieldAlert','Cpu','Clock','Settings','Lock','ChevronDown','ChevronUp',
+        'ArrowRight','Star','MessageSquare','Send','Smartphone','Activity','X','Menu',
+        'Check','AlertTriangle','FileText','TrendingUp','Mail','Phone','MapPin','Car',
+        'ShieldCheck','CheckCircle2','Sparkles','HelpCircle'
+      ];
+      window.LucideIcons = {};
+      iconNames.forEach(name => {
+        window.LucideIcons[name] = function({ className = '', ...props }) {
+          const el = document.createElement('span');
+          el.innerHTML = lucide.icons[name] ? lucide.icons[name][2] : '';
+          // Use createElement('svg') properly
+          const svgStr = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${(lucide.icons[name] || {children:[]}).children || ''}</svg>`;
+          return createElement('span', { className, dangerouslySetInnerHTML: { __html: lucide.createIcons && '' || '' }, ...props },
+            createElement('svg', {
+              xmlns: 'http://www.w3.org/2000/svg',
+              width: 24, height: 24,
+              viewBox: '0 0 24 24',
+              fill: 'none',
+              stroke: 'currentColor',
+              strokeWidth: 2,
+              strokeLinecap: 'round',
+              strokeLinejoin: 'round',
+              className
+            })
+          );
+        };
+      });
+    })();
+  </script>
+
+  <script type="text/babel" data-presets="react">
+    const { useState, useEffect } = React;
+
+    // SVG icon helper — renders lucide icons inline via a lookup table
+    const icons = {};
+    const svgPaths = {
+      Wrench: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+      ShieldAlert: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>',
+      Cpu: '<rect x="4" y="4" width="16" height="16" rx="2" ry="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/>',
+      Clock: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+      Settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
+      ChevronDown: '<polyline points="6 9 12 15 18 9"/>',
+      ChevronUp: '<polyline points="18 15 12 9 6 15"/>',
+      ArrowRight: '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>',
+      Star: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+      MessageSquare: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+      Send: '<line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>',
+      Activity: '<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>',
+      X: '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
+      Menu: '<line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/>',
+      Check: '<polyline points="20 6 9 17 4 12"/>',
+      AlertTriangle: '<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
+      Mail: '<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>',
+      Phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.54 2.18h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
+      MapPin: '<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>',
+      Car: '<rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>',
+      ShieldCheck: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/>',
+      CheckCircle2: '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+      Sparkles: '<path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/>',
+      TrendingUp: '<polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>',
+    };
+
+    function Icon({ name, className = 'w-5 h-5' }) {
+      const paths = svgPaths[name] || '';
+      return (
+        <svg xmlns="http://www.w3.org/2000/svg" className={className} viewBox="0 0 24 24"
+          fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
+          dangerouslySetInnerHTML={{ __html: paths }}
+        />
+      );
+    }
+
+    const TESTIMONIALS = [
+      {
+        name: "Andrei Codrescu",
+        role: "Proprietar BMW Seria 5 (RCA Groupama)",
+        image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&h=120&q=80",
+        text: "Am fost implicat într-un accident ușor în Sectorul 1. Cei de la All Fix s-au ocupat de absolut tot: tractare, dosar de daună cu Groupama, decontare directă și mi-au oferit o mașină la schimb impecabilă pe perioada reparației. Vopsitoria a ieșit perfect, nu se cunoaște nimic!",
+        rating: 5,
+        metrics: "Timp reparație: 4 zile | Cost client: 0 RON"
+      },
+      {
+        name: "Elena Vasilescu",
+        role: "Proprietar Audi Q3 (Revizie & Mecanică)",
+        image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&h=120&q=80",
+        text: "Mecanici extrem de profesioniști și transparenți. Mi-au trimis poze cu piesele uzate și devizul detaliat înainte de începerea lucrărilor. Diagnoza computerizată a depistat o eroare la turbină pe care alte service-uri o ignorau. Recomand cu toată încrederea!",
+        rating: 5,
+        metrics: "Diagnoză OEM realizată în 30 min"
+      },
+      {
+        name: "Marius Popescu",
+        role: "Manager Flotă, RoDistribution",
+        image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&h=120&q=80",
+        text: "Întreținem întreaga noastră flotă comercială la All Fix Professional. Timpul de imobilizare a scăzut cu peste 40% de când lucrăm cu ei. Facturarea este transparentă, iar piesele OE comandate sosesc în aceeași zi.",
+        rating: 5,
+        metrics: "Flotă monitorizată: 14 autoturisme"
+      }
+    ];
+
+    const FAQS = [
+      {
+        question: "Cum funcționează serviciul de mașină la schimb gratuită?",
+        answer: "În cazul reparațiilor pe dosar de daună (RCA sau CASCO prin decontare directă), legislația actuală vă oferă dreptul la un vehicul de clasă similară cu cel avariat, complet gratuit, pe întreaga durată de imobilizare aprobată de asigurator. All Fix Professional vă pune la dispoziție mașina din flota proprie fără niciun cost suplimentar."
+      },
+      {
+        question: "Cu ce companii de asigurări aveți parteneriat pentru Decontare Directă?",
+        answer: "Colaborăm strâns și avem protocoale de decontare directă cu cei mai importanți asigurători din România: Allianz-Țiriac, Groupama, Omniasig, Grawe, Asirom, Generali, Axeria, etc. Acest lucru înseamnă că reparația auto se face fără ca dumneavoastră să plătiți ceva din buzunar; noi ne recuperăm banii direct de la asigurător."
+      },
+      {
+        question: "Folosiți piese de origine (OE) sau de producător (OEM)?",
+        answer: "Utilizăm ambele variante în funcție de bugetul, preferințele dumneavoastră sau cerințele dosarului de asigurare. Toate piesele folosite de service-ul nostru vin însoțite de certificat de conformitate și garanție oficială de la producători de top (Bosch, Brembo, Sachs, Lemförder, etc.) sau piese originale de reprezentanță."
+      },
+      {
+        question: "Cât durează realizarea unei diagnoze și deschiderea unui dosar de daună?",
+        answer: "Diagnoza computerizată de bază durează aproximativ 30-45 de minute. Pentru constatarea daunelor accidentale și întocmirea dosarului complet cu inspectorul de daune, procesul durează de regulă între 1 și 2 ore, asistenții noștri preluând în totalitate birocrația."
+      }
+    ];
+
+    const CAR_BRANDS = [
+      "Volkswagen","Audi","BMW","Mercedes-Benz","Dacia","Renault","Ford","Skoda","Hyundai","Toyota","Opel","Alt Brand"
+    ];
+
+    const SERVICES_LIST = [
+      { id:"daune", category:"daune", iconName:"ShieldCheck", iconColor:"text-cyan-400", title:"Centru Daune & Decontare Directă", description:"Asistență completă la deschiderea dosarelor RCA/CASCO. Ne ocupăm de constatare, programare inspector și decontare directă cu asigurătorul.", badge:"0 RON Client" },
+      { id:"mecanica", category:"mecanica", iconName:"Wrench", iconColor:"text-blue-400", title:"Mecanică Auto Generală", description:"Reparații la sistemele de suspensie, frânare, motorizare și transmisie. Înlocuire kit distribuție, ambreiaj și consumabile cu echipamente moderne.", badge:"Multimarcă" },
+      { id:"diagnoza", category:"diagnoza", iconName:"Cpu", iconColor:"text-indigo-400", title:"Diagnoză Computerizată OEM", description:"Scanare erori și analiză în timp real pentru motor, ABS/ESP, senzori, module electrice și recalibrare sisteme ADAS cu software dedicat mărcii.", badge:"Interfață 2026" },
+      { id:"tinichigerie", category:"tinichigerie", iconName:"Car", iconColor:"text-emerald-400", title:"Tinichigerie & Îndreptare Caroserie", description:"Redresare caroserii pe stand computerizat, înlocuire elemente structurale și îndreptare panouri avariate fără urme folosind tehnologie avansată.", badge:"Fără urme" },
+      { id:"vopsitorie", category:"vopsitorie", iconName:"Sparkles", iconColor:"text-yellow-400", title:"Vopsitorie Auto Premium", description:"Cabine moderne de vopsit, laborator computerizat de mixare vopsele ecologice PPG/Glasurit și uscare cu infraroșu pentru o potrivire perfectă de culoare.", badge:"Cabine Ultra-Moderne" },
+      { id:"geometrie", category:"mecanica", iconName:"Settings", iconColor:"text-purple-400", title:"Geometrie Roți 3D", description:"Calibrare direcție cu senzori 3D de înaltă definiție pentru prevenirea uzurii premature a anvelopelor și stabilitate optimă la viteze mari.", badge:"Siguranță" },
+      { id:"clima", category:"diagnoza", iconName:"Activity", iconColor:"text-teal-400", title:"Servicii Climatizare & Freon", description:"Igienizare completă cu ozon, detectare pierderi cu substanță de contrast UV și încărcare cu freon ecologic R134a sau noul standard R1234yf.", badge:"Aer Proaspăt" },
+      { id:"asistenta", category:"daune", iconName:"AlertTriangle", iconColor:"text-red-400", title:"Asistență Rutieră & Tractare 24/7", description:"Dispecerat non-stop pentru tractări în București și Ilfov. Îți aducem mașina avariată la service-ul nostru în deplină siguranță, oricând.", badge:"Non-Stop" }
+    ];
+
+    function App() {
+      const [activeTab, setActiveTab] = useState('all');
+      const [openFaq, setOpenFaq] = useState(0);
+      const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+      const [selectedBrand, setSelectedBrand] = useState('Volkswagen');
+      const [serviceType, setServiceType] = useState('daune');
+      const [insuranceCompany, setInsuranceCompany] = useState('Groupama');
+      const [simulatorStep, setSimulatorStep] = useState('idle');
+      const [simProgress, setSimProgress] = useState(0);
+      const [simText, setSimText] = useState('');
+      const [formData, setFormData] = useState({ name:'', phone:'', email:'', licensePlate:'', brand:'Volkswagen', serviceNeeded:'Centru Daune & Decontare Directă', details:'' });
+      const [formSubmitted, setFormSubmitted] = useState(false);
+      const [formError, setFormError] = useState('');
+
+      useEffect(() => {
+        let interval;
+        if (simulatorStep === 'calculating') {
+          const phrases = [
+            "Identificare coduri piese compatibile în baza de date OEM...",
+            "Interogare protocoale de decontare asigurator...",
+            "Sincronizare disponibilitate mașini la schimb de curtoazie...",
+            "Calculare timpi de manoperă conform standardelor producătorului...",
+            "Compilare deviz estimativ digital..."
+          ];
+          interval = setInterval(() => {
+            setSimProgress(prev => {
+              const next = prev + 1;
+              const phraseIndex = Math.min(Math.floor((next / 100) * phrases.length), phrases.length - 1);
+              setSimText(phrases[phraseIndex]);
+              if (next >= 100) { clearInterval(interval); setSimulatorStep('result'); return 100; }
+              return next;
+            });
+          }, 30);
+        }
+        return () => clearInterval(interval);
+      }, [simulatorStep]);
+
+      const handleStartSimulation = e => { e.preventDefault(); setSimProgress(0); setSimulatorStep('calculating'); };
+      const resetSimulator = () => { setSimulatorStep('idle'); setSimProgress(0); };
+      const handleFormSubmit = e => {
+        e.preventDefault();
+        if (!formData.name || !formData.phone || !formData.details) { setFormError('Te rugăm să completezi câmpurile obligatorii (Nume, Telefon și Detalii).'); return; }
+        setFormError(''); setFormSubmitted(true);
+      };
+
+      const filteredServices = activeTab === 'all' ? SERVICES_LIST : SERVICES_LIST.filter(s => s.category === activeTab);
+
+      return (
+        <div className="min-h-screen bg-slate-950 text-slate-100 font-sans overflow-x-hidden">
+
+          {/* HEADER */}
+          <header className="sticky top-0 z-50 w-full border-b border-slate-900/80 bg-slate-950/85 backdrop-blur-md">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+              <a href="#" className="flex items-center space-x-3 group">
+                <div className="relative w-11 h-11 rounded-xl bg-gradient-to-br from-blue-600 to-cyan-400 flex items-center justify-center shadow-lg shadow-blue-500/20 group-hover:scale-105 transition-transform">
+                  <Icon name="Wrench" className="w-5 h-5 text-white" />
+                </div>
+                <div>
+                  <span className="text-xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white via-slate-100 to-blue-200">ALL FIX</span>
+                  <span className="text-xs block text-cyan-400 font-bold tracking-widest -mt-1 uppercase">PROFESSIONAL</span>
+                </div>
+              </a>
+
+              <nav className="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-300">
+                {[['#services','Servicii Auto'],['#daune-info','Centru Daune'],['#calculator','Calculator Daune'],['#compare','De ce All Fix'],['#testimonials','Recenzii'],['#faqs','FAQ']].map(([href,label]) => (
+                  <a key={href} href={href} className="hover:text-blue-400 transition-colors">{label}</a>
+                ))}
+              </nav>
+
+              <div className="hidden lg:flex items-center space-x-4">
+                <a href="tel:+40700000000" className="px-4 py-2 text-sm font-semibold text-slate-300 hover:text-white border border-slate-800 hover:border-slate-700 rounded-lg hover:bg-slate-900 flex items-center gap-2 transition-all">
+                  <Icon name="Phone" className="w-4 h-4 text-cyan-400" /> 0700 000 000
+                </a>
+                <a href="#contact" className="px-5 py-2.5 text-sm font-bold text-white bg-blue-600 hover:bg-blue-500 rounded-lg shadow-lg shadow-blue-600/20 flex items-center gap-2 group transition-all">
+                  Programare Service <Icon name="ArrowRight" className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </a>
+              </div>
+
+              <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="md:hidden p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-900">
+                <Icon name={mobileMenuOpen ? 'X' : 'Menu'} className="w-6 h-6" />
+              </button>
+            </div>
+
+            {mobileMenuOpen && (
+              <div className="md:hidden px-4 pt-2 pb-6 space-y-3 bg-slate-950/95 border-b border-slate-900 animate-fadeIn">
+                {[['#services','Servicii Auto'],['#daune-info','Centru Daune'],['#calculator','Calculator Daune'],['#compare','De ce All Fix'],['#testimonials','Recenzii']].map(([href,label]) => (
+                  <a key={href} href={href} onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-300 hover:text-white hover:bg-slate-900">{label}</a>
+                ))}
+                <div className="grid grid-cols-2 gap-3 pt-4 border-t border-slate-900">
+                  <a href="tel:+40700000000" className="text-center px-4 py-3 text-sm font-semibold text-slate-300 border border-slate-800 rounded-lg flex items-center justify-center gap-1.5">
+                    <Icon name="Phone" className="w-4 h-4 text-cyan-400" /> Suna acum
+                  </a>
+                  <a href="#contact" onClick={() => setMobileMenuOpen(false)} className="text-center px-4 py-3 text-sm font-bold text-white bg-blue-600 rounded-lg flex items-center justify-center gap-1">
+                    Programare <Icon name="ArrowRight" className="w-4 h-4" />
+                  </a>
+                </div>
+              </div>
+            )}
+          </header>
+
+          {/* HERO */}
+          <section className="relative pt-10 pb-20 md:pt-24 md:pb-32 overflow-hidden">
+            <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] bg-blue-600/10 rounded-full blur-[130px] pointer-events-none"></div>
+            <div className="absolute top-1/3 left-1/4 w-[350px] h-[350px] bg-cyan-500/10 rounded-full blur-[100px] pointer-events-none"></div>
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+              <div className="grid lg:grid-cols-12 gap-12 items-center">
+                <div className="lg:col-span-7 space-y-8 text-center lg:text-left">
+                  <div className="inline-flex items-center space-x-2 bg-blue-500/10 border border-blue-500/20 px-3.5 py-1.5 rounded-full text-xs font-semibold text-blue-400 tracking-wide uppercase mx-auto lg:mx-0">
+                    <span className="flex h-2 w-2 relative">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+                      <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
+                    </span>
+                    <span>Centru Autorizat RAR & Asistență Daune București</span>
+                  </div>
+                  <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.1] text-white">
+                    Probleme cu Mașina?<br />
+                    <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-cyan-400 to-indigo-500">O Reparăm Rapid &amp; Garantat.</span>
+                  </h1>
+                  <p className="text-lg md:text-xl text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                    Service auto multimarcă și Centru complet de Daune în București. Reparații pe dosar RCA/CASCO cu decontare directă, mașină la schimb gratuită și piese OEM premium.
+                  </p>
+                  <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                    <a href="#contact" className="w-full sm:w-auto text-center px-8 py-4 text-base font-bold text-white bg-blue-600 hover:bg-blue-500 rounded-xl shadow-xl shadow-blue-600/30 transition-all flex items-center justify-center gap-2 group">
+                      Programează o Revizie <Icon name="Wrench" className="w-5 h-5 group-hover:rotate-12 transition-transform" />
+                    </a>
+                    <a href="#calculator" className="w-full sm:w-auto text-center px-8 py-4 text-base font-bold text-slate-200 border border-slate-800 hover:border-slate-700 hover:bg-slate-900/60 rounded-xl transition-all flex items-center justify-center gap-2">
+                      Simulator Deviz Daună <Icon name="Activity" className="w-5 h-5 text-cyan-400" />
+                    </a>
+                  </div>
+                  <div className="pt-6 border-t border-slate-900 flex flex-wrap justify-center lg:justify-start gap-x-8 gap-y-3 text-sm text-slate-400">
+                    {[['Mașină la schimb Gratuită'],['Constatare & Dosar RCA în 1 oră'],['24 Luni Garanție Reparații']].map(([text]) => (
+                      <div key={text} className="flex items-center gap-2">
+                        <Icon name="CheckCircle2" className="w-5 h-5 text-blue-400" />
+                        <span dangerouslySetInnerHTML={{__html: text.replace('Gratuită','<strong>Gratuită</strong>')}} />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="lg:col-span-5 relative">
+                  <div className="relative mx-auto max-w-md lg:max-w-none bg-slate-900/40 border border-slate-800/80 rounded-2xl p-6 backdrop-blur-xl shadow-2xl overflow-hidden">
+                    <div className="absolute top-0 right-0 w-40 h-40 bg-blue-500/10 blur-3xl rounded-full pointer-events-none"></div>
+                    <div className="flex items-center justify-between pb-4 mb-6 border-b border-slate-800/80">
+                      <div className="flex items-center space-x-2">
+                        <div className="w-3.5 h-3.5 rounded-full bg-red-500/80"></div>
+                        <div className="w-3.5 h-3.5 rounded-full bg-yellow-500/80"></div>
+                        <div className="w-3.5 h-3.5 rounded-full bg-green-500/80"></div>
+                      </div>
+                      <div className="text-[11px] font-semibold tracking-wider text-slate-400 bg-slate-800/50 px-3 py-1 rounded-md">DIAGNOSTIC AUTOMOBIL ACTS-2026</div>
+                    </div>
+                    <div className="space-y-6">
+                      <div className="bg-slate-950/70 border border-slate-800 rounded-xl p-4">
+                        <div className="flex justify-between items-center mb-3">
+                          <span className="text-sm font-semibold text-slate-300">Stare Tehnică Vehicul</span>
+                          <span className="text-xs text-red-400 bg-red-950/50 px-2 py-0.5 rounded border border-red-500/20">Necesită Verificare</span>
+                        </div>
+                        <div className="grid grid-cols-3 gap-3 text-center">
+                          {[['Avarie','text-red-500','Caroserie/Aripă','bg-red-500'],['OK','text-green-400','Direcție & Suspensie','bg-green-400'],['82%','text-yellow-400','Sistem Electronic','bg-yellow-400']].map(([val,vc,label,bc]) => (
+                            <div key={label} className="bg-slate-900/50 p-2 rounded-lg border border-slate-800/50 relative overflow-hidden">
+                              <div className={`text-xl font-bold ${vc}`}>{val}</div>
+                              <div className="text-[9px] text-slate-400 font-bold uppercase tracking-wider">{label}</div>
+                              <div className={`absolute bottom-0 inset-x-0 h-1 ${bc}`}></div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                      <div className="bg-slate-950/70 border border-slate-800 rounded-xl p-4 flex items-center justify-between">
+                        <div className="flex items-center space-x-3">
+                          <div className="p-2 rounded-lg bg-blue-950/50 border border-blue-500/20">
+                            <Icon name="ShieldCheck" className="w-5 h-5 text-blue-400" />
+                          </div>
+                          <div>
+                            <div className="text-sm font-bold text-slate-200">Decontare Directă Asigurări</div>
+                            <div className="text-xs text-slate-400">RCA activat - Fără co-plată pentru client</div>
+                          </div>
+                        </div>
+                        <div className="text-xs font-bold text-green-400 bg-green-950/50 px-2 py-1 rounded">ACTIVĂ</div>
+                      </div>
+                      <div className="bg-slate-950/70 border border-slate-800 rounded-xl p-4 space-y-3">
+                        <div className="flex items-center justify-between text-xs">
+                          <span className="text-slate-400">Repartizare Mașină la Schimb (Clasa C/SUV)</span>
+                          <span className="text-green-400 font-bold font-mono">Disponibil</span>
+                        </div>
+                        <div className="w-full bg-slate-900 rounded-full h-1.5"><div className="bg-blue-400 h-1.5 rounded-full w-full"></div></div>
+                        <div className="flex items-center justify-between text-xs">
+                          <span className="text-slate-400">Timp Estimativ Soluționare Dosar Daună</span>
+                          <span className="text-cyan-400 font-bold font-mono">Sub 24h</span>
+                        </div>
+                        <div className="w-full bg-slate-900 rounded-full h-1.5"><div className="bg-cyan-400 h-1.5 rounded-full" style={{width:'90%'}}></div></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* STATS */}
+          <section className="py-12 bg-slate-900/40 border-y border-slate-900">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                {[['12+','Ani de Experiență','text-white'],['8.500+','Mașini Reparate Cu Succes','text-blue-400'],['99.8%','Rată de Satisfacție Clienți','text-cyan-400'],['< 1 oră','Timp Mediu Aprobare Dosar Daună','text-indigo-400']].map(([val,label,vc]) => (
+                  <div key={label} className="space-y-1">
+                    <div className={`text-3xl sm:text-4xl font-black ${vc}`}>{val}</div>
+                    <div className="text-xs sm:text-sm text-slate-400 font-bold tracking-wide uppercase">{label}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* SIMULATOR */}
+          <section id="calculator" className="py-20 bg-slate-950 relative">
+            <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="text-center max-w-3xl mx-auto mb-12">
+                <h2 className="text-3xl sm:text-4xl font-extrabold text-white mb-4">Simulator Daune & Calculează Eligibilitatea Gratuită</h2>
+                <p className="text-slate-300 text-base sm:text-lg">Ești victima unui accident sau vrei un deviz estimativ de reparație? Introdu datele de bază și vezi pe loc cum te putem ajuta fără costuri de buzunar.</p>
+              </div>
+              <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-6 sm:p-10 backdrop-blur-xl shadow-xl">
+
+                {simulatorStep === 'idle' && (
+                  <form onSubmit={handleStartSimulation} className="space-y-6">
+                    <div className="grid md:grid-cols-3 gap-6">
+                      <div>
+                        <label className="block text-xs font-bold uppercase text-slate-400 tracking-wider mb-2">Marcă Autoturism</label>
+                        <select value={selectedBrand} onChange={e => setSelectedBrand(e.target.value)} className="w-full px-4 py-3 bg-slate-950 border border-slate-800 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50 text-sm">
+                          {CAR_BRANDS.map(b => <option key={b} value={b}>{b}</option>)}
+                        </select>
+                      </div>
+                      <div>
+                        <label className="block text-xs font-bold uppercase text-slate-400 tracking-wider mb-2">Tip Reparație / Problemă</label>
+                        <select value={serviceType} onChange={e => setServiceType(e.target.value)} className="w-full px-4 py-3 bg-slate-950 border border-slate-800 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50 text-sm">
+                          <option value="daune">Avarie Accident (Dosar Daună/RCA)</option>
+                          <option value="mecanica">Probleme Mecanice / Zgomote</option>
+                          <option value="vopsitorie">Zgârieturi / Vopsire Elemente</option>
+                          <option value="diagnoza">Revizie Periodică / Martor în Bord</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label className="block text-xs font-bold uppercase text-slate-400 tracking-wider mb-2">Companie Asigurare</label>
+                        <select value={insuranceCompany} onChange={e => setInsuranceCompany(e.target.value)} className="w-full px-4 py-3 bg-slate-950 border border-slate-800 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50 text-sm">
+                          {['Groupama','Allianz','Omniasig','Asirom','Generali','Grawe','Nu stiu / Alta'].map(c => <option key={c} value={c}>{c === 'Nu stiu / Alta' ? 'Altă Companie / Nu e Daună' : c}</option>)}
+                        </select>
+                      </div>
+                    </div>
+                    <div className="pt-4 flex justify-center">
+                      <button type="submit" className="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white font-bold rounded-xl shadow-lg transition-all flex items-center justify-center gap-2">
+                        Calculează Opțiuni Reparație <Icon name="Activity" className="w-5 h-5" />
+                      </button>
+                    </div>
+                  </form>
+                )}
+
+                {simulatorStep === 'calculating' && (
+                  <div className="space-y-8 py-8 text-center">
+                    <div className="relative w-24 h-24 mx-auto">
+                      <div className="absolute inset-0 rounded-full border-4 border-slate-800"></div>
+                      <div className="absolute inset-0 rounded-full border-4 border-blue-500 border-t-transparent animate-spin"></div>
+                      <div className="absolute inset-0 flex items-center justify-center font-bold text-slate-200">{simProgress}%</div>
+                    </div>
+                    <div className="space-y-2">
+                      <h4 className="text-lg font-bold text-white">Analiză Fișă Tehnică...</h4>
+                      <p className="text-sm font-mono text-cyan-400 animate-pulse">{simText}</p>
+                    </div>
+                    <div className="max-w-md mx-auto bg-slate-950 border border-slate-800 h-2 rounded-full overflow-hidden">
+                      <div className="bg-gradient-to-r from-blue-500 to-cyan-400 h-full transition-all duration-300" style={{width:`${simProgress}%`}}></div>
+                    </div>
+                  </div>
+                )}
+
+                {simulatorStep === 'result' && (
+                  <div className="space-y-8 animate-fadeIn">
+                    <div className="flex flex-col md:flex-row items-start md:items-center justify-between pb-6 border-b border-slate-800 gap-4">
+                      <div>
+                        <span className="text-xs text-slate-400 font-semibold uppercase tracking-wider">Raport estimativ de asistență</span>
+                        <h4 className="text-xl font-bold text-blue-400">Analiză pentru {selectedBrand} {serviceType === 'daune' ? `prin ${insuranceCompany}` : ''}</h4>
+                      </div>
+                      <button onClick={resetSimulator} className="text-xs font-semibold text-slate-400 hover:text-white bg-slate-950 px-3 py-1.5 border border-slate-800 rounded-md transition-all">Modifică Datele</button>
+                    </div>
+                    <div className="grid md:grid-cols-3 gap-6">
+                      {[
+                        ['Decontare Directă Asigurare','100% ELIGIBIL','Plată Directă de la Asigurator','text-green-400','bg-green-500','border-green-500/20','bg-green-950/40','border-green-500/10','bg-green-950/40'],
+                        ['Mașină la Schimb Inclusă','GRATUITĂ','Pe toată perioada reparației','text-blue-400','bg-blue-500','border-blue-500/20','bg-blue-950/40','border-blue-500/10','bg-blue-950/40'],
+                        ['Garanție de Lucrare','24 LUNI','Piese originale / OEM incluse','text-cyan-400','bg-cyan-500','border-cyan-500/20','bg-cyan-950/40','border-cyan-500/10','bg-cyan-950/40']
+                      ].map(([title, val, sub, vc, topBg, borderClass, badgeBg, badgeBorder]) => (
+                        <div key={title} className={`bg-slate-950 p-5 rounded-xl border ${borderClass} text-center space-y-3 relative overflow-hidden`}>
+                          <div className={`absolute top-0 inset-x-0 h-1 ${topBg}`}></div>
+                          <span className="text-xs font-semibold text-slate-400 uppercase tracking-wide">{title}</span>
+                          <div className={`text-3xl font-black ${vc}`}>{val}</div>
+                          <div className={`inline-flex text-xs px-2.5 py-0.5 ${badgeBg} ${vc} rounded-md font-bold border ${badgeBorder}`}>{sub}</div>
+                        </div>
+                      ))}
+                    </div>
+                    <div className="bg-slate-950/60 p-5 rounded-xl border border-slate-800 space-y-4 text-sm">
+                      <h5 className="font-bold text-slate-200">Recomandări de Procedură:</h5>
+                      <ul className="space-y-3 text-slate-400">
+                        {[
+                          ['Asistență Dosar Daună', 'Ne ocupăm noi de programarea inspectorului și instrumentarea completă a dosarului. Nu trebuie să vizitați sucursala de asigurări.'],
+                          ['Aducere în Service', 'Oferim asistență pentru tractarea vehiculului avariat dacă acesta nu este deplasabil.'],
+                          ['Standarde Ridicate', `Reparațiile sunt realizate în conformitate strictă cu fișele de siguranță ale mărcii ${selectedBrand}.`]
+                        ].map(([bold, rest]) => (
+                          <li key={bold} className="flex items-start gap-2.5">
+                            <Icon name="Check" className="w-5 h-5 text-blue-400 shrink-0 mt-0.5" />
+                            <span><strong>{bold}:</strong> {rest}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div className="flex flex-col sm:flex-row gap-4 justify-between items-center bg-blue-950/20 border border-blue-500/20 rounded-xl p-5">
+                      <div className="text-center sm:text-left">
+                        <h6 className="font-bold text-blue-300">Vrei să rezervi locul în service și mașina la schimb?</h6>
+                        <p className="text-xs text-slate-400">Un reprezentant All Fix vă va contacta telefonic în maximum 15 minute.</p>
+                      </div>
+                      <a href="#contact" onClick={() => setFormData(prev => ({...prev, brand: selectedBrand, serviceNeeded: serviceType === 'daune' ? 'Centru Daune & Decontare Directă' : 'Mecanică Auto Generală', details: `Simulare realizată prin calculatorul online pentru un autovehicul ${selectedBrand}.`}))}
+                        className="px-6 py-3 bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold rounded-lg transition-colors shadow-lg shadow-blue-600/20 flex items-center gap-2">
+                        Finalizează Programarea <Icon name="ArrowRight" className="w-4 h-4" />
+                      </a>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+          </section>
+
+          {/* SERVICES */}
+          <section id="services" className="py-20 bg-slate-900/40 border-y border-slate-900">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                  <span className="text-xs text-blue-400 font-extrabold uppercase tracking-widest block mb-2">Serviciile Noastre Auto</span>
+                  <h2 className="text-3xl sm:text-4xl font-extrabold text-white">Soluții Complete Pentru Orice Marcă Auto</h2>
+                </div>
+                <div className="flex flex-wrap gap-2 bg-slate-950 p-1.5 rounded-xl border border-slate-800">
+                  {[['all','Toate Serviciile'],['daune','Constatări Daune'],['mecanica','Mecanică'],['tinichigerie','Tinichigerie'],['diagnoza','Diagnoză']].map(([tab, label]) => (
+                    <button key={tab} onClick={() => setActiveTab(tab)} className={`px-4 py-2 text-xs font-bold rounded-lg transition-all ${activeTab === tab ? 'bg-blue-600 text-white shadow-md' : 'text-slate-400 hover:text-white'}`}>
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                {filteredServices.map(service => (
+                  <div key={service.id} className="group bg-slate-950/60 border border-slate-800 hover:border-blue-500/40 hover:bg-slate-950 rounded-2xl p-6 transition-all duration-300 flex flex-col justify-between hover:-translate-y-1 shadow-md relative overflow-hidden">
+                    <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-blue-500/20 to-transparent group-hover:via-blue-500/60 transition-all duration-300"></div>
+                    <div className="space-y-4">
+                      <div className="flex justify-between items-start">
+                        <div className="p-3 bg-slate-900 rounded-xl group-hover:scale-110 transition-transform duration-300 border border-slate-800">
+                          <Icon name={service.iconName} className={`w-6 h-6 ${service.iconColor}`} />
+                        </div>
+                        <span className="text-[10px] font-bold text-slate-400 tracking-wider uppercase bg-slate-900 border border-slate-800 px-2.5 py-1 rounded">{service.badge}</span>
+                      </div>
+                      <h3 className="text-lg font-bold text-slate-100 group-hover:text-blue-400 transition-colors">{service.title}</h3>
+                      <p className="text-sm text-slate-400 leading-relaxed">{service.description}</p>
+                    </div>
+                    <div className="pt-6 mt-6 border-t border-slate-900">
+                      <a href="#contact" onClick={() => setFormData(prev => ({...prev, serviceNeeded: service.title, details: `Doresc o programare pentru serviciul: ${service.title}`}))}
+                        className="text-xs font-bold text-blue-400 group-hover:text-blue-300 flex items-center gap-1.5 transition-colors">
+                        Programează Vizită <Icon name="ArrowRight" className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                      </a>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-12 bg-gradient-to-r from-blue-950/40 to-cyan-950/40 border border-blue-500/20 rounded-2xl p-6 flex flex-col md:flex-row items-center justify-between gap-6">
+                <div className="space-y-1 text-center md:text-left">
+                  <h4 className="font-bold text-white text-lg">Ai nevoie de un tractaj de urgență în București / Ilfov?</h4>
+                  <p className="text-sm text-slate-400">Serviciul nostru de tractare non-stop intervine în cel mai scurt timp pentru clienții All Fix.</p>
+                </div>
+                <a href="tel:+40700000000" className="px-6 py-3 bg-slate-950 hover:bg-slate-900 border border-slate-800 hover:border-slate-700 text-white font-bold rounded-xl text-sm transition-all shadow-md flex items-center gap-2 shrink-0 animate-bounce">
+                  Sună Dispecerat Tractări 24/7 <Icon name="Phone" className="w-4 h-4 text-red-400" />
+                </a>
+              </div>
+            </div>
+          </section>
+
+          {/* COMPARE */}
+          <section id="compare" className="py-20 bg-slate-950">
+            <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="text-center max-w-3xl mx-auto mb-16">
+                <span className="text-xs text-blue-400 font-extrabold uppercase tracking-widest block mb-2">Comparație Standard</span>
+                <h2 className="text-3xl sm:text-4xl font-extrabold text-white">De Ce Să Alegi All Fix Professional?</h2>
+                <p className="text-slate-400 mt-3 text-base sm:text-lg">Spre deosebire de atelierele mici fără autorizații, noi oferim transparență digitală completă, asistență juridică daune și reparații la standarde OEM.</p>
+              </div>
+              <div className="border border-slate-800/80 rounded-2xl bg-slate-900/20 backdrop-blur-xl shadow-2xl overflow-hidden">
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left border-collapse">
+                    <thead>
+                      <tr className="border-b border-slate-800 bg-slate-950/80 text-xs sm:text-sm font-bold tracking-wider text-slate-400">
+                        <th className="p-5 sm:p-6">Dotări & Servicii</th>
+                        <th className="p-5 sm:p-6 bg-blue-950/40 text-blue-400 border-x border-slate-800">All Fix Professional</th>
+                        <th className="p-5 sm:p-6">Service Auto Clasic de Cartier</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-800/80 text-xs sm:text-sm text-slate-300">
+                      {[
+                        ['Timp Deschidere Dosar RCA / Daună', '< 1 oră (Direct în service)', 'Clock', 'Zile întregi de birocrație la asigurator'],
+                        ['Mașină la Schimb pe Durata Reparației', 'GRATUITĂ (Flotă modernă)', 'Check', 'Nu oferă sau percep taxe ascunse'],
+                        ['Transparență Deviz de Reparație', 'Deviz digital & Fotografii piese', 'Check', 'Costuri adăugate fără acord verbal'],
+                        ['Laborator Propriu de Vopsitorie', 'Da, cu mixaj computerizat culori', 'Check', 'Adesea subcontractează (calitate slabă)'],
+                        ['Garanție Oficială Lucrări Auto', '24 Luni pe factură', 'Check', 'Se oferă garanție verbală sau doar 3 luni'],
+                      ].map(([feature, allfix, icon, classic]) => (
+                        <tr key={feature}>
+                          <td className="p-5 sm:p-6 font-semibold">{feature}</td>
+                          <td className="p-5 sm:p-6 bg-blue-950/20 border-x border-slate-800 text-blue-300 font-bold">
+                            <span className="inline-flex items-center gap-1.5 text-green-400 bg-green-950/30 px-2 py-0.5 rounded border border-green-500/20 text-xs">
+                              <Icon name="Check" className="w-3.5 h-3.5" /> {allfix}
+                            </span>
+                          </td>
+                          <td className="p-5 sm:p-6 text-slate-500">{classic}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* PROCESS */}
+          <section id="process" className="py-20 bg-slate-900/40 border-y border-slate-900">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="text-center max-w-2xl mx-auto mb-16">
+                <span className="text-xs text-blue-400 font-extrabold uppercase tracking-widest block mb-2">Procedura Noastră</span>
+                <h2 className="text-3xl sm:text-4xl font-extrabold text-white">Simplu, Clar, Fără Durere de Cap</h2>
+                <p className="text-slate-400 mt-2 text-base">De la incident sau programare de rutină, până la livrarea mașinii perfect curate.</p>
+              </div>
+              <div className="grid md:grid-cols-4 gap-8">
+                {[
+                  ['01','text-blue-400','Programare / Tractare','Ne contactezi online sau telefonic. În caz de accident, tractăm autovehiculul direct în service-ul nostru din București.'],
+                  ['02','text-cyan-400','Constatare & Mașină','Evaluăm avariile sau problemele tehnice, deschidem dosarul de daună RCA/CASCO și îți predăm mașina gratuită la schimb.'],
+                  ['03','text-indigo-400','Reparație OEM','Piesele sunt comandate, iar echipa noastră realizează reparațiile mecanice, tinichigeria și vopsitoria computerizată în cabine speciale.'],
+                  ['04','text-emerald-400','Predare & Garanție','Primești mașina perfect funcțională și curățată. Îți predăm documentele complete și garanția oficială valabilă 24 de luni.'],
+                ].map(([num, color, title, desc]) => (
+                  <div key={num} className="relative space-y-4">
+                    <div className={`w-14 h-14 rounded-2xl bg-slate-950 border border-slate-800 flex items-center justify-center text-lg font-black ${color} mx-auto md:mx-0 shadow-lg`}>{num}</div>
+                    <div className="text-center md:text-left space-y-2">
+                      <h4 className="font-bold text-white text-lg">{title}</h4>
+                      <p className="text-sm text-slate-400 leading-relaxed">{desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* TESTIMONIALS */}
+          <section id="testimonials" className="py-20 bg-slate-950">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="text-center max-w-2xl mx-auto mb-16">
+                <span className="text-xs text-blue-400 font-extrabold uppercase tracking-widest block mb-2">Părerea Clienților</span>
+                <h2 className="text-3xl sm:text-4xl font-extrabold text-white">Ce Spun Șoferii Din București</h2>
+              </div>
+              <div className="grid md:grid-cols-3 gap-8">
+                {TESTIMONIALS.map((t, idx) => (
+                  <div key={idx} className="bg-slate-900/40 border border-slate-800/80 rounded-2xl p-6 sm:p-8 backdrop-blur-xl flex flex-col justify-between hover:border-blue-500/20 transition-all">
+                    <div className="space-y-6">
+                      <div className="flex gap-1">
+                        {[...Array(t.rating)].map((_, i) => <Icon key={i} name="Star" className="w-4 h-4 text-yellow-400" style={{fill:'currentColor'}} />)}
+                      </div>
+                      <p className="text-slate-300 text-sm leading-relaxed italic">"{t.text}"</p>
+                    </div>
+                    <div className="pt-6 mt-6 border-t border-slate-800/80 flex items-center gap-4">
+                      <img src={t.image} alt={t.name} className="w-12 h-12 rounded-full border border-slate-800 object-cover" />
+                      <div>
+                        <h5 className="font-bold text-white text-sm">{t.name}</h5>
+                        <p className="text-xs text-slate-500">{t.role}</p>
+                        <span className="inline-block mt-2 text-xs font-bold text-green-400 px-2 py-0.5 bg-green-950/40 rounded border border-green-500/10">{t.metrics}</span>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-12 flex flex-wrap items-center justify-center gap-6 p-6 bg-slate-900/20 border border-slate-900 rounded-xl text-center">
+                <span className="text-slate-400 text-sm font-semibold">Media calificativelor All Fix Professional:</span>
+                <div className="flex items-center gap-1.5">
+                  <span className="text-white font-bold text-base">4.9 / 5.0</span>
+                  <div className="flex text-yellow-400">
+                    {[...Array(5)].map((_, i) => <Icon key={i} name="Star" className="w-4 h-4" style={{fill:'currentColor'}} />)}
+                  </div>
+                  <span className="text-slate-500 text-xs">(Peste 650+ revizii în Google Maps & Facebook)</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* FAQ */}
+          <section id="faqs" className="py-20 bg-slate-900/40 border-y border-slate-900">
+            <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="text-center max-w-2xl mx-auto mb-16">
+                <span className="text-xs text-blue-400 font-extrabold uppercase tracking-widest block mb-2">Întrebări Frecvente</span>
+                <h2 className="text-3xl sm:text-4xl font-extrabold text-white">Tot Ce Trebuie Să Știi</h2>
+              </div>
+              <div className="space-y-4">
+                {FAQS.map((faq, index) => {
+                  const isOpen = openFaq === index;
+                  return (
+                    <div key={index} className="bg-slate-950/60 border border-slate-800/80 rounded-xl overflow-hidden">
+                      <button onClick={() => setOpenFaq(isOpen ? null : index)} className="w-full flex justify-between items-center p-5 text-left text-slate-200 hover:text-white transition-colors focus:outline-none">
+                        <span className="font-bold text-sm sm:text-base">{faq.question}</span>
+                        <span className="p-1.5 bg-slate-900 rounded-lg border border-slate-800 text-slate-400 shrink-0">
+                          <Icon name={isOpen ? 'ChevronUp' : 'ChevronDown'} className="w-4 h-4" />
+                        </span>
+                      </button>
+                      {isOpen && (
+                        <div className="border-t border-slate-900 p-5">
+                          <p className="text-sm sm:text-base text-slate-400 leading-relaxed">{faq.answer}</p>
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </section>
+
+          {/* CONTACT */}
+          <section id="contact" className="py-20 bg-slate-950">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="grid lg:grid-cols-12 gap-12 items-stretch">
+                <div className="lg:col-span-5 flex flex-col justify-between space-y-8">
+                  <div className="space-y-6">
+                    <span className="text-xs text-blue-400 font-extrabold uppercase tracking-widest block">Consiliere Rapidă</span>
+                    <h2 className="text-3xl sm:text-4xl font-extrabold text-white leading-tight">Lasă Problemele Auto În Grija Noastră.</h2>
+                    <p className="text-slate-300 text-base leading-relaxed">Completează formularul sau programează-te direct. Un consilier tehnic autorizat All Fix te va contacta în cel mai scurt timp.</p>
+                    <div className="space-y-4 pt-6">
+                      {[
+                        ['Clock','text-blue-400','bg-blue-950/40 border-blue-500/20','Constatare Rapidă Daune','Deschideri de dosare RCA/CASCO non-stop.'],
+                        ['Car','text-cyan-400','bg-cyan-950/40 border-cyan-500/20','Flotă Proprie Mașini la Schimb','Grup complet de hatchback-uri și SUV-uri moderne.'],
+                        ['MapPin','text-indigo-400','bg-indigo-950/40 border-indigo-500/20','Locație Accesibilă în București','Service autorizat în zonă centrală și ușor accesibilă.'],
+                      ].map(([icon, ic, bg, title, desc]) => (
+                        <div key={title} className="flex items-center gap-4">
+                          <div className={`p-3 ${bg} rounded-xl border ${ic}`}><Icon name={icon} className={`w-5 h-5 ${ic}`} /></div>
+                          <div>
+                            <h5 className="font-bold text-white text-sm">{title}</h5>
+                            <p className="text-xs text-slate-400">{desc}</p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="pt-8 border-t border-slate-900 space-y-4">
+                    <span className="text-xs text-slate-500 font-bold uppercase tracking-wider block">Vrei asistență direct pe WhatsApp?</span>
+                    <a href="https://wa.me/40700000000" target="_blank" rel="noopener noreferrer"
+                      className="flex items-center justify-center gap-2.5 px-6 py-4 bg-[#25D366] hover:bg-[#20ba5a] text-black font-extrabold rounded-xl text-sm tracking-wide transition-all shadow-lg">
+                      <Icon name="MessageSquare" className="w-5 h-5" />
+                      Trimite Poze cu Avaria pe WhatsApp
+                    </a>
+                  </div>
+                </div>
+
+                <div className="lg:col-span-7">
+                  <div className="bg-slate-900/40 border border-slate-800/80 rounded-2xl p-6 sm:p-10 backdrop-blur-xl shadow-2xl">
+                    {formSubmitted ? (
+                      <div className="py-12 text-center space-y-4 animate-fadeIn">
+                        <div className="inline-flex p-3 rounded-full bg-green-950/50 border border-green-500/20 mb-2">
+                          <Icon name="CheckCircle2" className="w-12 h-12 text-green-400" />
+                        </div>
+                        <h3 className="text-2xl font-black text-white">Solicitare Înregistrată</h3>
+                        <p className="text-slate-300 max-w-md mx-auto text-sm sm:text-base">
+                          Mulțumim, <strong>{formData.name}</strong>. Un specialist de la All Fix Professional te va contacta la numărul <strong>{formData.phone}</strong> în cel mai scurt timp.
+                        </p>
+                        <button onClick={() => setFormSubmitted(false)} className="px-6 py-2.5 bg-slate-950 border border-slate-800 text-slate-400 hover:text-white rounded-lg text-sm transition-all">
+                          Trimite o Altă Solicitare
+                        </button>
+                      </div>
+                    ) : (
+                      <form onSubmit={handleFormSubmit} className="space-y-6">
+                        {formError && <div className="p-4 bg-red-950/50 border border-red-500/20 rounded-lg text-xs font-semibold text-red-400">{formError}</div>}
+                        <div className="grid sm:grid-cols-2 gap-4">
+                          {[['Nume Complet *','text','name','Ex: Andrei Popescu'],['Număr Telefon *','tel','phone','Ex: 0722 XXX XXX']].map(([label, type, field, placeholder]) => (
+                            <div key={field}>
+                              <label className="block text-xs font-bold uppercase text-slate-400 tracking-wider mb-2">{label}</label>
+                              <input type={type} required value={formData[field]} onChange={e => setFormData(prev => ({...prev, [field]: e.target.value}))} placeholder={placeholder}
+                                className="w-full px-4 py-3 bg-slate-950 border border-slate-800 rounded-xl text-white placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 transition-all text-sm" />
+                            </div>
+                          ))}
+                        </div>
+                        <div className="grid sm:grid-cols-2 gap-4">
+                          <div>
+                            <label className="block text-xs font-bold uppercase text-slate-400 tracking-wider mb-2">Număr Înmatriculare / VIN (Opțional)</label>
+                            <input type="text" value={formData.licensePlate} onChange={e => setFormData(prev => ({...prev, licensePlate: e.target.value}))} placeholder="Ex: B 123 ABC"
+                              className="w-full px-4 py-3 bg-slate-950 border border-slate-800 rounded-xl text-white placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 transition-all text-sm font-mono uppercase" />
+                          </div>
+                          <div>
+                            <label className="block text-xs font-bold uppercase text-slate-400 tracking-wider mb-2">Serviciu Vizat</label>
+                            <select value={formData.serviceNeeded} onChange={e => setFormData(prev => ({...prev, serviceNeeded: e.target.value}))}
+                              className="w-full px-4 py-3 bg-slate-950 border border-slate-800 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 transition-all text-sm">
+                              {['Centru Daune & Decontare Directă','Mecanică Auto Generală','Diagnoză Computerizată OEM','Tinichigerie & Îndreptare Caroserie','Vopsitorie Auto Premium','Geometrie Roți 3D','Incarcare Climatizare / Freon','Tractare Auto 24/7'].map(s => <option key={s} value={s}>{s}</option>)}
+                            </select>
+                          </div>
+                        </div>
+                        <div>
+                          <label className="block text-xs font-bold uppercase text-slate-400 tracking-wider mb-2">Detalii despre Avarie sau Solicitare *</label>
+                          <textarea required rows="4" value={formData.details} onChange={e => setFormData(prev => ({...prev, details: e.target.value}))}
+                            placeholder="Ex: Am fost lovit în trafic, doresc deschidere dosar RCA și mașină la schimb..."
+                            className="w-full px-4 py-3 bg-slate-950 border border-slate-800 rounded-xl text-white placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 transition-all text-sm"></textarea>
+                        </div>
+                        <button type="submit" className="w-full py-4 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl shadow-lg shadow-blue-600/20 transition-all flex items-center justify-center gap-2">
+                          Trimite Solicitare Securizată <Icon name="Send" className="w-4 h-4" />
+                        </button>
+                      </form>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* FOOTER */}
+          <footer className="bg-[#030712] border-t border-slate-900 py-16 text-slate-400 text-sm">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="grid md:grid-cols-12 gap-12 pb-12 border-b border-slate-900">
+                <div className="md:col-span-4 space-y-4">
+                  <a href="#" className="flex items-center space-x-3 group">
+                    <div className="relative w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-cyan-400 flex items-center justify-center shadow-lg shadow-blue-500/20 group-hover:scale-105 transition-transform">
+                      <Icon name="Wrench" className="w-5 h-5 text-white" />
+                    </div>
+                    <div>
+                      <span className="text-xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white via-slate-100 to-blue-200">ALL FIX</span>
+                      <span className="text-xs block text-cyan-400 font-bold tracking-widest -mt-1 uppercase">PROFESSIONAL</span>
+                    </div>
+                  </a>
+                  <p className="text-sm text-slate-400 leading-relaxed">Service auto multimarca și centru autorizat RAR de constatare daune în București.</p>
+                </div>
+                <div className="md:col-span-3 space-y-4">
+                  <h5 className="font-bold text-white text-xs tracking-wider uppercase">Servicii Oferite</h5>
+                  <ul className="space-y-2 text-xs">
+                    {['Centru Constatare Daune','Vopsitorie Auto Premium','Tinichigerie pe Stand 3D','Mecanică Auto & Revizii','Diagnoză Computerizată'].map(s => (
+                      <li key={s}><a href="#services" className="hover:text-blue-400 transition-colors">{s}</a></li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="md:col-span-2 space-y-4">
+                  <h5 className="font-bold text-white text-xs tracking-wider uppercase">Link-uri Utile</h5>
+                  <ul className="space-y-2 text-xs">
+                    {[['#calculator','Calculator Daune'],['#compare','De ce All Fix'],['#testimonials','Recenzii Clienți'],['#faqs','Întrebări frecvente']].map(([href,label]) => (
+                      <li key={href}><a href={href} className="hover:text-blue-400 transition-colors">{label}</a></li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="md:col-span-3 space-y-4">
+                  <h5 className="font-bold text-white text-xs tracking-wider uppercase">Contact</h5>
+                  <ul className="space-y-3 text-xs">
+                    {[['Mail','daune@allfixprofessional.ro'],['Phone','0700 000 000 / 0711 000 000'],['MapPin','Sector 1, București (Aproape de Centură)']].map(([icon, text]) => (
+                      <li key={text} className="flex items-center gap-2">
+                        <Icon name={icon} className="w-4 h-4 text-slate-500" /> <span>{text}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+              <div className="pt-8 flex flex-col sm:flex-row justify-between items-center gap-6 text-xs text-slate-600">
+                <div>
+                  &copy; {new Date().getFullYear()} All Fix Professional. Toate drepturile rezervate. Autorizat RAR.
+                  <span className="mx-2">|</span>
+                  <a href="#privacy" className="hover:text-slate-400">Politică de Confidențialitate</a>
+                  <span className="mx-2">|</span>
+                  <a href="#terms" className="hover:text-slate-400">Termeni și Condiții</a>
+                </div>
+                <div className="flex items-center gap-2 bg-slate-950 px-3.5 py-1.5 rounded-lg border border-slate-900 text-[11px] font-semibold text-slate-400">
+                  <span className="w-2.5 h-2.5 rounded-full bg-green-400 animate-pulse"></span>
+                  <span>Dispecerat Daune Active 24/7 București</span>
+                </div>
+              </div>
+            </div>
+          </footer>
         </div>
-      </div>
-    </section>
+      );
+    }
 
-    <section class="cta" id="waitlist">
-      <div class="container cta-inner">
-        <h2>Be first in line</h2>
-        <p>We're onboarding early users in small batches. Sign up now to get priority access.</p>
-        <form id="waitlist-form-2" class="waitlist-form">
-          <input
-            type="email"
-            id="email-2"
-            name="email"
-            placeholder="you@company.com"
-            required
-            autocomplete="email"
-          />
-          <button type="submit" class="btn btn-primary">Join the Waitlist</button>
-        </form>
-        <p id="form-message-2" class="form-message" aria-live="polite"></p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container footer-inner">
-      <div class="logo">
-        <span class="logo-mark">⚡</span>
-        <span class="logo-text">Flowsmith <span class="accent">AI</span></span>
-      </div>
-      <p>&copy; 2026 Flowsmith AI. All rights reserved.</p>
-    </div>
-  </footer>
-
-  <script src="script.js"></script>
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
 </body>
 </html>
